@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!!!!!</title>
+    
+    <!-- Google Fonts: Playfair Display for romantic headings, Lato for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration for Romantic Pastel Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-cream': '#FDFBF7',
+                        'blush-pink': '#FCE8E8',
+                        'soft-rose': '#F4C2C2',
+                        'deep-rose': '#9E2A47',
+                        'soft-gold': '#D4AF37',
+                        'charcoal-text': '#3A2E32',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Floating Hearts and Smooth Card Transitions -->
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #3A2E32;
+            overflow-x: hidden;
+        }
+
+        /* Floating Heart Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.4;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            color: #F4C2C2;
+        }
+
+        /* Subtle fade transition for interactive reason text */
+        .fade-text {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-section {
+        max-width: 900px;
+        margin: 4rem auto;
+        padding: 0 1.5rem;
+        text-align: center;
+        }
+
+        .gallery-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* The horizontal scrolling container */
+        .scrolling-gallery {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 1rem 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: #d4a373 #fdf8f5;
+        }
+
+        /* Individual photo cards */
+        .gallery-item {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 360px;
+            scroll-snap-align: center;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops cleanly to fill the card without stretching */
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Optional Left/Right Scroll Buttons */
+        .scroll-btn {
+            background: #ffffff;
+            border: 1px solid #f0e6e0;
+            color: #5c4033;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .scroll-btn:hover {
+            background: #fdf8f5;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-soft-rose selection:text-deep-rose">
+
+    <!-- Container for subtle background floating hearts (populated by JS) -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         1. HERO SECTION
+         Customize the date, title, and subtitle below!
+    ====================================================================== -->
+    <header class="relative z-10 min-h-[85vh] flex flex-col justify-center items-center text-center px-6 py-20 bg-gradient-to-b from-blush-pink/70 via-warm-cream to-warm-cream">
+        <!-- Decorative Top Badge (Customize your anniversary date/years) -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-soft-gold/30 shadow-sm mb-6 backdrop-blur-sm">
+            <span class="text-soft-gold text-sm">✦</span>
+            <span class="text-xs sm:text-sm uppercase tracking-widest text-deep-rose font-semibold">
+                18th December 2025 -- 1 Year ago today
+            </span>
+            <span class="text-soft-gold text-sm">✦</span>
+        </div>
+
+        <!-- Main Title (contenteditable allows live editing in browser, or edit directly in HTML) -->
+        <h1 contenteditable="true" title="Click to edit text directly!" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-deep-rose tracking-tight max-w-4xl leading-tight mb-6 outline-none focus:ring-2 focus:ring-soft-rose/50 rounded-lg px-2">
+            HAPPY ANNIVERSARY! :0
+        </h1>
+
+        <!-- Subtitle / Short Quote -->
+        <p class="font-serif italic text-lg sm:text-2xl text-charcoal-text/80 max-w-2xl mb-10">
+            i love you soo much and i have for every second of this year we have spent together!!!
+        </p>
+
+        <!-- Scroll Down Button -->
+        <a href="#love-letter" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-deep-rose text-white font-medium shadow-md hover:bg-deep-rose/90 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+            <span>Next</span>
+            <svg class="w-4 h-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </a>
+    </header>
+
+    <!-- =====================================================================
+         2. LOVE LETTER SECTION
+         Customize the greeting, paragraphs, and your name at the bottom.
+    ====================================================================== -->
+    <section id="love-letter" class="relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24">
+        <div class="bg-white rounded-3xl p-8 sm:p-14 shadow-xl shadow-soft-rose/20 border border-blush-pink relative">
+            <!-- Decorative Corner Heart SVG -->
+
+            <!-- Greeting -->
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-deep-rose mb-6">
+                Dear Naidhruva Vailakada Priya,
+            </h2>
+
+            <!-- Letter Body (Replace this text with your personal message) -->
+            <div class="space-y-5 text-base sm:text-lg leading-relaxed text-charcoal-text/90">
+                <p>
+                    You are the most amazing person in the world and have lit up my life ever since i first met you. This point in time is argueably one of the most important so far of our lives (gcses and stuff) and i'm very glad that i get to share it with you! Thankyou so sosososososososo much for sticking around i really really value you and love you more than anything as you are sooper doopper kind and lovely and beautiful. I hope you enjoy the presents and keep loving me for years to come !!!
+                </p>
+            </div>
+
+            <!-- Sign-off -->
+            <div class="mt-10 pt-6 border-t border-blush-pink/80">
+                <p class="font-serif italic text-lg text-charcoal-text/80">Forever yours,</p>
+                <p class="font-serif text-2xl font-bold text-deep-rose mt-1">Tom</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. OUR FAVORITE MEMORIES (PHOTO GALLERY)
+         Replace the 'src' URLs with paths to your own photos (e.g., "photo1.jpg")
+         and update the captions and dates!
+    ====================================================================== -->
+    <section class="gallery-section">
+        <h2>sum coooool pictures</h2>
+        <p>enjoy heheee</p>
+      
+        <div class="gallery-wrapper">
+          <button class="scroll-btn" onclick="scrollGallery(-300)" aria-label="Scroll left">&#10094;</button>
+          
+          <!-- Photos will be injected here automatically -->
+          <div class="scrolling-gallery" id="photoGallery"></div>
+          
+          <button class="scroll-btn" onclick="scrollGallery(300)" aria-label="Scroll right">&#10095;</button>
+        </div>
+      </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE "REASONS I LOVE YOU" SECTION
+         Customize the list of reasons inside the <script> tag at the bottom!
+    ====================================================================== -->
+    
+
+    <!-- =====================================================================
+         5. SWEET FOOTER
+    ====================================================================== -->
+    <footer class="relative z-10 text-center py-12 px-6 border-t border-blush-pink bg-white/50">
+        <p class="font-serif text-xl text-deep-rose mb-2">
+            happy anniversary my love ❤️
+        </p>
+        <p class="text-sm text-charcoal-text/70">
+            I hope i make you even nearly as happy as you make me
+        </p>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT FOR INTERACTIVITY & FLOATING HEARTS
+    ====================================================================== -->
+    <script>
+        // 1. CUSTOMIZE YOUR "REASONS I LOVE YOU" LIST HERE!
+        // Add as many sweet messages inside quotes separated by commas as you'd like.
+        const reasonsILoveYou = [
+            "The way your eyes light up whenever you talk about something you're passionate about.",
+            "Your contagious laugh that instantly makes my worst days feel ten times better.",
+            "How kind, thoughtful, and caring you are to everyone around you.",
+            "The comfort I feel just holding your hand or sitting beside you in silence.",
+            "Your incredible sense of humor and all the silly inside jokes only we understand.",
+            "How you always believe in me and inspire me to be a better person.",
+            "Every single memory we've made so far—and all the ones still waiting for us."
+        ];
+
+        let currentReasonIndex = 0;
+        const reasonTextEl = document.getElementById('reason-text');
+        const reasonCounterEl = document.getElementById('reason-counter');
+        const nextReasonBtn = document.getElementById('next-reason-btn');
+
+        // Handle button click with a smooth fade transition
+        nextReasonBtn.addEventListener('click', () => {
+            // Fade out current text
+            reasonTextEl.classList.remove('fade-in');
+            reasonTextEl.classList.add('fade-out');
+
+            setTimeout(() => {
+                // Move to the next reason (loops back to start at the end)
+                currentReasonIndex = (currentReasonIndex + 1) % reasonsILoveYou.length;
+                
+                // Update text and counter
+                reasonCounterEl.textContent = `Reason #${currentReasonIndex + 1} of ${reasonsILoveYou.length}`;
+                reasonTextEl.textContent = `"${reasonsILoveYou[currentReasonIndex]}"`;
+
+                // Fade in new text
+                reasonTextEl.classList.remove('fade-out');
+                reasonTextEl.classList.add('fade-in');
+            }, 300);
+        });
+
+        // 2. SUBTLE FLOATING HEARTS GENERATOR
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartCount = 14; // Adjust number of floating hearts on screen
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '♥';
+                
+                // Randomize horizontal position, size, and animation timing
+                const leftPos = Math.random() * 100;
+                const size = Math.random() * 16 + 12; // 12px to 28px
+                const duration = Math.random() * 12 + 12; // 12s to 24s
+                const delay = Math.random() * 15; // 0s to 15s
+
+                heart.style.left = `${leftPos}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+
+                container.appendChild(heart);
+            }
+        }
+
+        // Initialize floating hearts on page load
+        window.addEventListener('DOMContentLoaded', createFloatingHearts);
+    </script>
+    <script>
+        // 1. Set your folder name
+        const folderPath = "photos/";
+      
+        // 2. List all the image filenames inside that folder
+        const myPhotos = [
+          "1.jpeg",
+          "a.jpeg",
+          "b.jpeg",
+          "c.jpeg",
+          "d.jpeg",
+          "e.jpeg",
+          "f.jpeg",
+          "g.jpeg",
+          "h.jpeg",
+          "i.jpeg",
+          "j.jpeg",
+          "k.jpeg",
+          "l.jpeg",
+          "m.jpeg",
+          "n.jpeg",
+          "o.jpeg",
+          "p.jpeg",
+          "q.jpeg",
+          "r.jpeg",
+          "s.jpeg",
+          "t.jpeg",
+          "u.jpeg",
+          "v.jpeg",
+          "w.jpeg",
+          "x.jpeg",
+          "y.jpeg",
+          "z.jpeg",
+          "za.jpeg",
+          "zb.jpeg",
+          "zc.jpeg",
+          "zd.jpeg",
+          "ze.jpeg",
+          "zf.jpeg",
+          "zg.jpeg",
+          "zh.jpeg",
+          "zi.jpeg",
+        ];
+      
+        // 3. Automatically build the gallery
+        const galleryContainer = document.getElementById("photoGallery");
+      
+        myPhotos.forEach((filename) => {
+          const item = document.createElement("div");
+          item.className = "gallery-item";
+      
+          const img = document.createElement("img");
+          img.src = folderPath + filename;
+          img.alt = "Our Memory";
+          img.loading = "lazy"; // Helps the page load fast even with dozens of photos
+      
+          item.appendChild(img);
+          galleryContainer.appendChild(item);
+        });
+      
+        // 4. Button click scrolling
+        function scrollGallery(amount) {
+          galleryContainer.scrollBy({ left: amount, behavior: "smooth" });
+        }
+      </script>
+</body>
+</html>
